@@ -1,0 +1,138 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Version>1.0.5</Version>
+    <AssemblyName>PoeingPack</AssemblyName>
+    <RootNamespace>PoeingPack</RootNamespace>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <NuGetAudit>false</NuGetAudit>
+    <GameDir Condition="'$(GameDir)' == ''">$(NO_GAME_DIR)</GameDir>
+    <ManagedDir Condition="'$(ManagedDir)' == '' and '$(GameDir)' != '' and Exists('$(GameDir)/NuclearOption_Data/Managed/Assembly-CSharp.dll')">$(GameDir)/NuclearOption_Data/Managed</ManagedDir>
+    <ManagedDir Condition="'$(ManagedDir)' == '' and '$(GameDir)' != '' and Exists('$(GameDir)/Nuclear Option_Data/Managed/Assembly-CSharp.dll')">$(GameDir)/Nuclear Option_Data/Managed</ManagedDir>
+    <ManagedDir Condition="'$(ManagedDir)' == '' and '$(GameDir)' != '' and Exists('$(GameDir)/NuclearOptionServer_Data/Managed/Assembly-CSharp.dll')">$(GameDir)/NuclearOptionServer_Data/Managed</ManagedDir>
+    <CoreDir Condition="'$(CoreDir)' == '' and '$(GameDir)' != ''">$(GameDir)/BepInEx/core</CoreDir>
+    <ModelPath>$(BaseIntermediateOutputPath)$(Configuration)/$(TargetFramework)/shape.bin</ModelPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src/*.cs" />
+    <GameRef Include="mscorlib;netstandard;System;System.Core;Assembly-CSharp;Mirage" />
+    <GameRef Include="Unity.Addressables;Unity.ResourceManager;Unity.TextMeshPro;UnityEngine;UnityEngine.UI" />
+    <GameRef Include="UnityEngine.AudioModule;UnityEngine.CoreModule;UnityEngine.ImageConversionModule" />
+    <GameRef Include="UnityEngine.JSONSerializeModule;UnityEngine.ParticleSystemModule;UnityEngine.PhysicsModule;UnityEngine.UIModule" />
+    <Reference Include="@(GameRef->'$(ManagedDir)/%(Identity).dll')" Private="false" ExternallyResolved="true" Condition="'$(ManagedDir)' != ''" />
+    <Reference Include="$(CoreDir)/BepInEx.dll;$(CoreDir)/0Harmony.dll" Private="false" ExternallyResolved="true" Condition="'$(CoreDir)' != ''" />
+    <ModelPart Include="assets/shape.bin.001;assets/shape.bin.002;assets/shape.bin.003;assets/shape.bin.004" />
+    <ModAsset Include="assets/cabin.bin" />
+    <ModAsset Include="assets/cabin.png" />
+    <ModAsset Include="assets/cabin_lights.png" />
+    <ModAsset Include="assets/deck747.bin" />
+    <ModAsset Include="assets/deck747.jpg" />
+    <ModAsset Include="assets/deck747_lights.png" />
+    <ModAsset Include="assets/eagle-cabin.bin" />
+    <ModAsset Include="assets/eagle-cabin.png" />
+    <ModAsset Include="assets/eagle-deck.bin" />
+    <ModAsset Include="assets/eagle-deck.jpg" />
+    <ModAsset Include="assets/eagle-deck_lights.png" />
+    <ModAsset Include="assets/eagle-icon.png" />
+    <ModAsset Include="assets/eagle-status.png" />
+    <ModAsset Include="assets/eagle-status.txt" />
+    <ModAsset Include="assets/eagle.bin" />
+    <ModAsset Include="assets/eagle.jpg" />
+    <ModAsset Include="assets/gauges.txt" />
+    <ModAsset Include="assets/hangar.png" />
+    <ModAsset Include="assets/inside-primer.png" />
+    <ModAsset Include="assets/inside-ribs.png" />
+    <ModAsset Include="assets/neptune-deck.bin" />
+    <ModAsset Include="assets/neptune-deck.png" />
+    <ModAsset Include="assets/neptune-fittings.bin" />
+    <ModAsset Include="assets/neptune-fittings.png" />
+    <ModAsset Include="assets/neptune-gear-naval.jpg" />
+    <ModAsset Include="assets/neptune-gear.bin" />
+    <ModAsset Include="assets/neptune-gear.png" />
+    <ModAsset Include="assets/neptune-glyphs.png" />
+    <ModAsset Include="assets/neptune-icon.png" />
+    <ModAsset Include="assets/neptune-naval.jpg" />
+    <ModAsset Include="assets/neptune-status.png" />
+    <ModAsset Include="assets/neptune-status.txt" />
+    <ModAsset Include="assets/neptune.bin" />
+    <ModAsset Include="assets/neptune.jpg" />
+    <ModAsset Include="assets/paint.png" />
+    <ModAsset Include="assets/panels.png" />
+    <ModAsset Include="assets/regions.txt" />
+    <ModAsset Include="$(ModelPath)" />
+    <ModAsset Include="assets/wear-eagle.jpg" />
+    <ModAsset Include="assets/wear-neptune-naval.jpg" />
+    <ModAsset Include="assets/wear-neptune.jpg" />
+    <ModAsset Include="assets/wear-paint.jpg" />
+    <ModAsset Include="assets/yal-airframe-map.bin" />
+    <EmbeddedResource Include="@(ModAsset)">
+      <LogicalName>%(Filename)%(Extension)</LogicalName>
+      <WithCulture>false</WithCulture>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <Target Name="CheckInputs" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(ManagedDir)/Assembly-CSharp.dll')"
+           Text="Set GameDir or NO_GAME_DIR to the Nuclear Option install folder, or set ManagedDir to the game's Managed folder." />
+    <Error Condition="!Exists('$(CoreDir)/BepInEx.dll') or !Exists('$(CoreDir)/0Harmony.dll')"
+           Text="Install BepInEx 5 or point CoreDir at BepInEx/core." />
+    <Error Condition="!Exists('%(ModelPart.Identity)')" Text="Missing model part %(ModelPart.Identity)." />
+    <Error Condition="@(EmbeddedResource->Count()) != 43"
+           Text="Expected 43 embedded resources. Check the contents of assets/." />
+  </Target>
+
+  <UsingTask TaskName="JoinPoeingModel" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Parts ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <OutputFile ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        using (var output = File.Create(OutputFile))
+        {
+            foreach (var part in Parts)
+            {
+                using (var input = File.OpenRead(part.GetMetadata("FullPath")))
+                    input.CopyTo(output);
+            }
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="AssembleModel" BeforeTargets="PrepareResources;CoreCompile"
+          Inputs="@(ModelPart);$(MSBuildProjectFullPath)" Outputs="$(ModelPath)">
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <JoinPoeingModel Parts="@(ModelPart)" OutputFile="$(ModelPath)" />
+    <ItemGroup><FileWrites Include="$(ModelPath)" /></ItemGroup>
+  </Target>
+
+  <Target Name="Package" AfterTargets="Build" Condition="'$(MakeZip)' == 'true'">
+    <PropertyGroup>
+      <Stage>$(IntermediateOutputPath)package/</Stage>
+      <ReleaseZip>dist/Poeing_Pack_$(Version)_NO_0.35.zip</ReleaseZip>
+    </PropertyGroup>
+    <ItemGroup>
+      <Preview Include="preview/*.jpg" />
+    </ItemGroup>
+    <RemoveDir Directories="$(Stage)" />
+    <MakeDir Directories="dist;$(Stage)BepInEx/plugins/PoeingPack;$(Stage)Podglad" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Stage)BepInEx/plugins/PoeingPack" />
+    <Copy SourceFiles="README.txt;Czytaj_mnie.txt" DestinationFolder="$(Stage)" />
+    <Copy SourceFiles="@(Preview)" DestinationFolder="$(Stage)Podglad" />
+    <ZipDirectory SourceDirectory="$(Stage)" DestinationFile="$(ReleaseZip)" Overwrite="true" />
+  </Target>
+</Project>

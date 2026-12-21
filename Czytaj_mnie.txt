@@ -1,0 +1,101 @@
+POEING PACK 1.0.5 — GODŁA BOSCALI I DUŻY HANGAR
+Nuclear Option 0.35  |  E-9 Blackout, P-5 Mako, YAL-1
+
+UWAGA
+Przy tworzeniu kodu i elementów wizualnych moda korzystano z AI. To nieoficjalny projekt społeczności.
+
+ZGODNOŚĆ
+Poeing Pack działa samodzielnie oraz z Cold War Naval Pack 1.0.0 i Cold War SAM Pack 1.2.1.
+
+INSTALACJA
+1. Zamknij grę. W katalogu Nuclear Option musi być zainstalowany BepInEx 5.
+2. Jeśli masz testową poprawkę P-5, usuń BepInEx/plugins/P5HudCleanup.dll. Wypakuj folder BepInEx z archiwum do katalogu głównego gry i zastąp stary plik PoeingPack.dll.
+3. Po instalacji powinien pozostać jeden plik moda pod ścieżką BepInEx/plugins/PoeingPack/PoeingPack.dll. Zawiera wszystkie tekstury i modele.
+4. W multiplayerze używaj tej samej wersji po stronie serwera i każdego gracza. Zestaw opcjonalnych dodatków także powinien być zgodny.
+
+Przy prawidłowym uruchomieniu w BepInEx/LogOutput.log pojawi się „Loading [Poeing Pack 1.0.5]” oraz „HUD cleanup active”, a dalej po jednym wpisie „Registered” dla każdej maszyny.
+
+W edytorze misji otwórz listę samolotów. Przed lotem wybierz lotnisko lądowe z budynkiem Large Aircraft Hangar. Nadal obowiązują ograniczenia misji.
+
+ZMIANY W 1.0.5
+• YAL-1 używa godła Boscali z gry w ośmiu miejscach. Znaki są po obu stronach dziobu, tylnej części kadłuba i statecznika pionowego, na górze lewego skrzydła oraz na spodzie prawego. Zachowano napisy BAF, kod ED i numer 00-0001.
+• W bazach lotniczych E-9, P-5 i YAL-1 mogą pojawić się wyłącznie przy Large Aircraft Hangar. Wszystkie trzy mieszczą się w pustym hangarze. Gdy w środku brakuje miejsca, mod sprawdza plac przed bramą. Jeżeli tam też jest przeszkoda, gra może wybrać kolejny duży hangar. Rozmieszczanie samolotów bezpośrednio w edytorze misji działa jak wcześniej.
+
+ZMIANY W 1.0.4
+• W menu samolot nazywa się „YAL-1 Airborne Laser”. Nazwa malowania to „Boscali Air Force | Edwards 00-0001”.
+• Na obu burtach widnieje napis BOSCALI AIR FORCE, a na skrzydłach skrót BAF. Zmiana obejmuje również wariant uszkodzony. Identyfikatory maszyny i malowania pozostały bez zmian.
+
+ZMIANY W 1.0.3
+• YAL-1 otrzymał malowanie inspirowane egzemplarzem z Edwards o numerze 00-0001 i kodzie ED na stateczniku. Drobne napisy są stylizowane. Malowanie ma także wariant ze śladami uszkodzeń.
+• Panel sufitowy YAL-1 składa się z 16 sekcji. Dodano przestrzenne przełączniki, pokrętła, przyciski, wskaźniki i kratki oraz podświetlane opisy. Elementy panelu są dekoracyjne.
+• Cztery dźwignie E-9 poruszają się po łuku na całej długości skali. Okręgi radaru mają wspólny środek z mapą. Mały ekran po prawej pokazuje stan samolotu w miejscu zapasowego sztucznego horyzontu.
+• W E-9 piasta pozostaje nieruchoma przy ramionach, a obraca się zewnętrzna część kopuły. Na obu skrzydłach usunięto błędne czarne pasy z tekstury podstawowej i uszkodzonej. Zachowano żółte obrysy.
+• W P-5 oba przednie uchwyty poruszają się razem z dźwigniami wokół osi w podstawie. Trzy małe przyrządy po prawej stronie wyświetlacza nawigacji pokazują od góry prędkość, stan samolotu i wysokość. NomNom Shark pozostaje osobnym dodatkiem.
+• Zachowano oba główne wyświetlacze pilotażowe, dotychczasowe sterowanie gazem i parametry ciągu.
+
+ZMIANY W 1.0.2
+• Poprawiono cieniowanie ogona P-5. Błędne wektory normalne modelu mogły wywołać białą poświatę widoczną od tyłu. Poprawka obejmuje też uszkodzone warianty ogona, skrzydeł i statecznika.
+• Zmiana dotyczy wszystkich malowań P-5. Osobny dodatek NomNom Shark pozostaw bez zmian. Nie trzeba zmieniać ustawień grafiki ani świateł samolotu.
+
+ZMIANY W 1.0.1
+• P-5 Mako w obu malowaniach, E-9 Blackout i YAL-1 odłączają wskaźnik naładowania ECM przy wyłączeniu samolotu. Zapobiega to wysyłaniu aktualizacji do usuniętego panelu. Nowy samolot zachowuje działający wskaźnik.
+• YAL-1 nadal korzysta z Laser.FixedUpdate w wersji 0.35. Jeśli metoda ma inny układ kodu, mod pomija niezgodną zmianę i podaje dostępne identyfikatory innych wtyczek Harmony modyfikujących tę metodę. Sama obecność na liście nie przesądza o przyczynie konfliktu.
+
+SPRAWDZENIE W GRZE
+Po locie z włączonym ECM i utracie maszyny odczekaj 35 sekund w normalnym tempie gry. W Player.log sprawdź, czy nie wraca seria wyjątków WeaponCMStatus.OnChargeChanged. Po ponownym starcie sprawdź działanie wskaźnika.
+
+POEING PACK W NUCLEAR OPTION 0.35
+• Dostosowano ładowanie samolotów, konfiguracji wyposażenia, połączeń kadłuba, odłączania części, numeracji pilotów i animacji drzwi do wersji 0.35.
+• Poprawiono osadzenie ekranów taktycznych w nowym układzie interfejsu i przełączanie widoku kabiny.
+
+E-9 BLACKOUT
+• E-9 wyświetla godło Boscali z gry po obu stronach kadłuba, na górze lewego skrzydła i na spodzie prawego skrzydła. Na stateczniku znajduje się skrót BDF.
+• Od podstaw przebudowano tablicę, panel górny, konsolę między pilotami, obudowy, klawiatury CDU i oświetlenie napisów. Nowy układ PFD pokazuje ruchome skale prędkości rzeczywistej i wysokości. Ekran nawigacji pokazuje kurs i tor lotu, a panel centralny obroty czterech silników, paliwo i położenie podwozia.
+• Dostosowano proporcje okrągłego ekranu 360° do pionowego wyświetlacza.
+• Malowanie „Boscali Defense Force | 79-0001” zachowuje szary kamuflaż, kod OK, numer 79-0001 i wielobarwny pas na stateczniku. Na obu bokach kadłuba znajduje się napis BOSCALI DEFENSE FORCE, a na skrzydłach skrót BDF. Zmiany obejmują teksturę podstawową 8192 × 8192 i wariant ze śladami uszkodzeń.
+
+P-5 MAKO
+• Domyślne malowanie „Boscali Maritime Force | BM-268” nawiązuje do P-8A Poseidon z eskadry VP-30. Jasnoszary kadłub ma po obu stronach napis BOSCALI MARITIME FORCE i numer 268. Po obu stronach statecznika widnieje rekin mako. Między rekinem a kodem BM znajduje się mniejsze godło Boscali. Granatowe pasy ze złotą obwódką zdobią ogon i końcówki skrzydeł.
+• Mod pobiera godło Boscali z gry i umieszcza je po obu stronach kadłuba i statecznika pionowego, na górze lewego skrzydła i na spodzie prawego. Drugim wariantem pozostaje ciemne malowanie „Boscali Naval Patrol”.
+• Dodano sześć odczytów nad tablicą, dwa różne ekrany CDU, trójwymiarowe przyciski i pokrętła. Przebudowano strony przyrządów lotu, nawigacji, silników oraz stanu samolotu.
+• Oddzielono malowanie kabiny od wariantów kadłuba. Prawy CDU pozostaje nieruchomy przy zmianie położenia podwozia. Przywrócono rozdzielony układ ekranu taktycznego z radarem u góry i listą wyposażenia na dole.
+
+YAL-1
+• Bazowe obrażenia lasera wynoszą 3× wartość standardowego C-75 Mercator. YAL-1 korzysta też z jego krzywej spadku obrażeń. Modyfikacja nie zmienia statystyk C-75.
+• Nowe panele, wolanty osadzone o 7 cm niżej, poprawione szczeliny prowadnic przepustnic, przeprojektowane obudowy ekranów i konsole.
+• Dodatkowy panel pokazuje prędkość TAS, kurs, prędkość pionową i wysokość. Ruch pedałów oraz dźwigni hamulca aerodynamicznego i podwozia odzwierciedla stan maszyny. Model bazowy z wersji 0.35 nie udostępnia osobnego napędu klap. Dźwignia klap pokazuje automatyczne polecenie związane z podwoziem, zgodnie z konwencją gry.
+
+TESTY 1.0.3
+Na lokalnym serwerze Unity 0.35 sprawdzono 204 wartości wejściowe dla każdej z sześciu dźwigni i 361 położeń kopuły. Po trzykrotnym przeliczeniu układu ekranu E-9 okręgi pozostawały wyśrodkowane. Wskaźniki stanu reagowały na zmiany 36 części E-9 i 35 części P-5. Testy wykonano na kopiach modeli. Podglądy pochodzą z Blendera i zawierają przykładowe odczyty. Wygląd w kliencie graficznym i lot w multiplayerze wymagają sprawdzenia.
+
+TESTY 1.0.2
+Na lokalnym serwerze Unity w wersji 0.35 sprawdzono wektory normalne P-5 w obu malowaniach podstawowych i z dodatkiem NomNom Shark 1.1.1. Test obejmował model bez uszkodzeń, sześć poziomów uszkodzeń i powrót do stanu początkowego. Serwer działał bez grafiki. Końcowy wygląd wymaga potwierdzenia w kamerze zewnętrznej gry.
+
+TESTY 1.0.1
+W kontrolowanym teście Unity na serwerze 0.35 użyto kopii samolotów i ich paneli. W wersji 1.0.0 po usunięciu nieaktywnego panelu kolejna aktualizacja powodowała wyjątek dla wszystkich trzech maszyn. W 1.0.1 aktualizacje panelu ustają przed jego usunięciem. Sprawdzono także wielokrotne podpięcie panelu, niezależne egzemplarze samolotu i zachowanie innych odbiorców. Poprawka obejmuje wyłącznie Poeing Pack. Test nie obejmował lotu na kliencie graficznym.
+
+TESTY 1.0.0
+Na serwerze dedykowanym gry 0.35 sprawdzono listę edytora i dostępność na lotnisku z samym Poeing Pack oraz z Cold War Naval Pack 1.0.0 i Cold War SAM Pack 1.2.1. Każda maszyna pojawiła się raz w edytorze i raz na liście lotniska z odpowiednim hangarem. Test obejmował dane, z których korzysta interfejs. Nie obejmował graficznego klienta ani pełnej sesji wieloosobowej.
+
+TESTY MODELI I KABIN
+W Unity sprawdzono odwołanie do BDF_roundel i rozmieszczenie oznaczeń w 21 siatkach E-9 oraz 28 siatkach P-5. Test objął siedem stanów uszkodzeń każdej części oraz przełączenie malowania P-5 z jasnego na ciemne i z powrotem. Serwer bez grafiki nie pozwala ocenić końcowego wyglądu materiału w grze.
+Wartości bazowe YAL-1 porównano z danymi C-75 w 461 punktach krzywej. Rzeczywista utrata wytrzymałości zależy również od pancerza.
+Kod skompilowano z bibliotekami klienta 0.35. Na lokalnym serwerze dedykowanym z BepInEx 5.4.23.3 sprawdzono załadowanie samej wtyczki. Osobny test w Unity z pomocniczymi obiektami sceny objął utworzenie trzech samolotów, połączenia fizyczne, włączenie i wyłączenie kabiny, wskazania oraz zmianę malowania P-5. Nie wykonano pełnego lotu na graficznym kliencie ani rozgrywki sieciowej.
+
+W folderze Podglad znajdują się rendery modeli z przykładowymi odczytami. Na podglądach P-5 widać malowanie przed dodaniem godeł przez grę. Rendery E-9 i YAL-1 pokazują przybliżony wygląd godła. W grze wyświetlany jest znak frakcji z lokalnej instalacji Nuclear Option. W YAL-1 lewy ekran taktyczny na renderze jest ciemny. Jego treść dostarcza gra. Wymodelowane przyciski i pokrętła są detalami wizualnymi. Sterowanie odbywa się za pomocą dotychczasowych przypisań gry.
+
+WZÓR ZNAKU BDF DO RENDERÓW E-9
+https://nuclearoption.wiki.gg/wiki/Boscali_Defense_Force
+
+WZÓR MALOWANIA P-5
+Casey B (At The Fence 111), P-8A Poseidon 170268 VP-30 LL-268
+https://www.flickr.com/photos/52379201@N04/53827830091
+
+WZÓR KOLORYSTYKI I OZNACZEŃ OGONA E-9
+Greg L. Davis, U.S. Air Force, 12 sierpnia 2019, Tinker Air Force Base
+https://www.dvidshub.net/image/5691126/552nd-training-group-photos
+https://www.tinker.af.mil/News/Photos/igphoto/2002177196/
+
+WZÓR MALOWANIA YAL-1
+https://www.edwards.af.mil/News/Photos/igphoto/2000176777/
+https://www.af.mil/News/Article-Display/Article/117634/airborne-laser-testbed-successful-in-lethal-intercept-experiment/
